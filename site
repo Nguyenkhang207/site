@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iPhone — Simple Landing Page</title>
+  <meta name="description" content="A clean, responsive landing page about the iPhone with features, models, specs, pricing, and FAQ." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --bg-2: #101218;
+      --card: #151923;
+      --text: #e9eef7;
+      --muted: #aab3c5;
+      --brand: #3b82f6; /* blue-500 */
+      --brand-2: #60a5fa; /* blue-400 */
+      --ring: rgba(59,130,246,.45);
+      --ok: #22c55e;
+      --warn:#f59e0b;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#ffffff; --bg-2:#f8fafc; --card:#ffffff; --text:#0b1220; --muted:#445069; --ring: rgba(37,99,235,.2);} 
+      .shadow-card{box-shadow:0 1px 2px rgba(2,6,23,.06),0 1px 3px rgba(2,6,23,.08)}
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,var(--bg) 0%, var(--bg-2) 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+    a{color:inherit}
+    .container{max-width:1100px;margin-inline:auto;padding:0 20px}
+    header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(10px);background:color-mix(in srgb, var(--bg), transparent 35%);border-bottom:1px solid color-mix(in srgb, var(--text), transparent 92%);z-index:30}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo-mark{width:26px;height:26px;border-radius:7px;background: radial-gradient(120% 120% at 10% 10%, var(--brand-2), var(--brand) 55%, #111 100%);box-shadow:inset 0 0 18px rgba(255,255,255,.08),0 10px 20px rgba(0,0,0,.25)}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--text);opacity:.9}
+    nav a:hover{background:color-mix(in srgb, var(--brand) 12%, transparent);opacity:1}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid color-mix(in srgb, var(--brand), transparent 70%);border-radius:14px;padding:10px 14px;font-weight:600;text-decoration:none;color:var(--text);background:linear-gradient(180deg,color-mix(in srgb, var(--brand) 14%, var(--card)) 0%, var(--card) 100%)}
+    .btn:hover{border-color:color-mix(in srgb, var(--brand), transparent 55%);box-shadow:0 0 0 6px var(--ring)}
+    .hero{padding:64px 0 36px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+    .hero h1{font-size:52px;line-height:1.05;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .chip{display:inline-flex;align-items:center;gap:10px;border:1px dashed color-mix(in srgb, var(--brand), transparent 60%);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+    .phone{
+      position:relative;aspect-ratio:10/19;border-radius:34px;padding:14px;background:linear-gradient(145deg,#090c14,#0f172a);
+      box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 30px 80px rgba(2,6,23,.6);
+    }
+    .screen{height:100%;border-radius:26px;background:
+      radial-gradient(120% 140% at 10% 10%, #0ea5e9 0%, #6366f1 35%, #111827 65%, #0b1020 100%);
+      overflow:hidden;position:relative}
+    .notch{position:absolute;left:50%;top:10px;translate:-50% 0;width:46%;height:30px;background:#0f1424;border-radius:0 0 16px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+    .glow{position:absolute;inset:0;pointer-events:none;filter:blur(40px);opacity:.55;background:radial-gradient(60% 60% at 70% 20%, color-mix(in srgb,var(--brand),#22c55e 45%), transparent)}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+    .section{padding:56px 0;border-top:1px solid color-mix(in srgb, var(--text), transparent 92%)}
+    h2{font-size:34px;line-height:1.15;margin:0 0 6px}
+    .sub{color:var(--muted);margin:0 0 24px}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid color-mix(in srgb, var(--text), transparent 90%);border-radius:20px;padding:18px;position:relative}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .icon{width:28px;height:28px;border-radius:10px;background:linear-gradient(180deg, var(--brand-2), var(--brand));opacity:.95}
+
+    .models{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price{font-weight:800;font-size:22px}
+
+    .specs{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    table{width:100%;border-collapse:collapse;border:1px solid color-mix(in srgb, var(--text), transparent 90%);border-radius:12px;overflow:hidden}
+    th,td{padding:12px 14px;border-bottom:1px solid color-mix(in srgb, var(--text), transparent 90%)}
+    th{background:color-mix(in srgb, var(--brand) 12%, var(--card));text-align:left}
+
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .tile{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(135deg, #111827, #0b1220);position:relative;overflow:hidden;border:1px solid color-mix(in srgb, var(--text), transparent 90%)}
+    .tile::after{content:"";position:absolute;inset:-30% -30% auto auto;height:140%;width:140%;background:radial-gradient(40% 40% at 70% 30%, rgba(59,130,246,.3), transparent 60%);filter:blur(30px)}
+
+    details{background:var(--card);border:1px solid color-mix(in srgb, var(--text), transparent 90%);border-radius:16px;padding:14px}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:600}
+
+    footer{padding:36px 0;color:var(--muted)}
+
+    .grid-sm{display:grid;grid-template-columns:1fr;gap:18px}
+    @media (max-width: 940px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .specs{grid-template-columns:1fr}
+      .models{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width: 640px){
+      .hero h1{font-size:40px}
+      nav ul{display:none}
+      .features{grid-template-columns:1fr}
+      .models{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="iPhone Home">
+        <span class="logo-mark"></span>
+        <span>iPhone</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#models">Models</a></li>
+          <li><a href="#specs">Specs</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#pricing" aria-label="Buy iPhone">Buy now</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <span class="chip">New • A17 Fusion • iOS 18</span>
+        <h1>iPhone — fast, bright, and brilliantly simple.</h1>
+        <p>All‑day battery, desktop‑class performance, and the world’s most loved camera. Designed with recycled materials and privacy at the core.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#models">Explore models</a>
+          <a class="btn" href="#specs" style="background:transparent">See full specs</a>
+        </div>
+      </div>
+      <div aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Key features</h2>
+      <p class="sub">Everything you need, engineered to the extreme.</p>
+      <div class="features">
+        <article class="card shadow-card"><div class="icon"></div><h3>Pro‑grade camera</h3><p>48MP main sensor with pixel binning, 4K60 Dolby Vision, and Photonic Engine for stunning low‑light shots.</p></article>
+        <article class="card shadow-card"><div class="icon"></div><h3>Blazing performance</h3><p>A‑series chip built on 3‑nm with a powerful Neural Engine for gaming, creativity, and on‑device intelligence.</p></article>
+        <article class="card shadow-card"><div class="icon"></div><h3>All‑day battery</h3><p>Up to 29 hours of video playback with advanced power management and adaptive charging.</p></article>
+        <article class="card shadow-card"><div class="icon"></div><h3>Super Retina display</h3><p>1–120Hz ProMotion and up to 2000 nits outdoor brightness for silky‑smooth, ultra‑clear visuals.</p></article>
+        <article class="card shadow-card"><div class="icon"></div><h3>Durable & water‑resistant</h3><p>Ceramic Shield, aerospace‑grade aluminum or titanium, and IP68 water resistance.</p></article>
+        <article class="card shadow-card"><div class="icon"></div><h3>Privacy by design</h3><p>Advanced security with Face ID, end‑to‑end iMessage encryption, and on‑device processing.</p></article>
+      </div>
+    </section>
+
+    <section id="models" class="section">
+      <h2>Choose your iPhone</h2>
+      <p class="sub">Pick the one that fits your style and budget.</p>
+      <div class="models">
+        <article class="card shadow-card">
+          <h3>iPhone 15</h3>
+          <p>Great performance, fantastic camera, and bright display.</p>
+          <p class="price">From $799</p>
+          <a class="btn" href="#pricing">Select</a>
+        </article>
+        <article class="card shadow-card">
+          <h3>iPhone 15 Plus</h3>
+          <p>Bigger display and bigger battery for power users.</p>
+          <p class="price">From $899</p>
+          <a class="btn" href="#pricing">Select</a>
+        </article>
+        <article class="card shadow-card">
+          <h3>iPhone 15 Pro</h3>
+          <p>Titanium design, ProMotion, and the ultimate camera system.</p>
+          <p class="price">From $999</p>
+          <a class="btn" href="#pricing">Select</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="specs" class="section specs">
+      <div>
+        <h2>Specifications</h2>
+        <p class="sub">A quick glance at the core hardware.</p>
+        <table aria-label="Specification table">
+          <thead><tr><th>Category</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td>Chip</td><td>A17 class, 6‑core CPU • 6‑core GPU • 16‑core Neural Engine</td></tr>
+            <tr><td>Display</td><td>6.1" or 6.7" OLED, ProMotion 1–120Hz, up to 2000 nits peak</td></tr>
+            <tr><td>Cameras</td><td>48MP main • 12MP ultra‑wide • up to 5× telephoto • 4K60 HDR</td></tr>
+            <tr><td>Battery</td><td>Up to 29 hrs video playback • USB‑C fast charge • MagSafe</td></tr>
+            <tr><td>Durability</td><td>IP68 water & dust resistance • Ceramic Shield</td></tr>
+            <tr><td>Connectivity</td><td>5G • Wi‑Fi 6E • Bluetooth 5.3 • Ultra Wideband</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card shadow-card">
+        <h3>What’s in the box</h3>
+        <ul>
+          <li>iPhone</li>
+          <li>USB‑C Charge Cable</li>
+          <li>Documentation</li>
+        </ul>
+        <p class="sub" style="margin-top:8px">Power adapter sold separately.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Gallery</h2>
+      <p class="sub">A few moody gradients standing in for product shots — swap with real photos later.</p>
+      <div class="gallery">
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+        <div class="tile"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>Pricing</h2>
+      <p class="sub">Simple choices. Powerful phones.</p>
+      <div class="models">
+        <article class="card shadow-card">
+          <h3>128 GB</h3>
+          <p>Perfect for everyday use</p>
+          <p class="price">$799</p>
+          <a class="btn" href="#">Buy</a>
+        </article>
+        <article class="card shadow-card">
+          <h3>256 GB</h3>
+          <p>Room for photos & apps</p>
+          <p class="price">$899</p>
+          <a class="btn" href="#">Buy</a>
+        </article>
+        <article class="card shadow-card">
+          <h3>512 GB</h3>
+          <p>For creators & pros</p>
+          <p class="price">$1099</p>
+          <a class="btn" href="#">Buy</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>FAQ</h2>
+      <p class="sub">Answers to common questions.</p>
+      <details>
+        <summary>How long does the battery last?</summary>
+        <p>With typical use you can expect all‑day battery life. Exact time varies by model and your usage.</p>
+      </details>
+      <details>
+        <summary>Does it support fast charging?</summary>
+        <p>Yes, via USB‑C. A compatible 20W or higher adapter is recommended for fastest charging.</p>
+      </details>
+      <details>
+        <summary>Is the iPhone water‑resistant?</summary>
+        <p>Yes. Rated IP68 for water and dust resistance. Avoid charging while wet.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid-sm">
+        <p><strong>Disclaimer:</strong> This is a demo site for learning purposes and is not affiliated with Apple.</p>
+        <p>© <span id="y"></span> iPhone Demo. Built with semantic HTML, responsive CSS, and a sprinkle of JS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // tiny enhancement: smooth scroll & year
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}}));
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
